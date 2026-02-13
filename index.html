@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NEON_DRAW</title>
+    <style>
+        body { background: #000; margin: 0; touch-action: none; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+    <canvas id="c"></canvas>
+    <script>
+        const c = document.getElementById('c');
+        const ctx = c.getContext('2d');
+        c.width = window.innerWidth; c.height = window.innerHeight;
+        ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        let drawing = false;
+        const start = (e) => { drawing = true; draw(e); };
+        const end = () => { drawing = false; ctx.beginPath(); };
+        const draw = (e) => {
+            if(!drawing) return;
+            const x = e.clientX || e.touches[0].clientX;
+            const y = e.clientY || e.touches[0].clientY;
+            ctx.lineTo(x, y); ctx.stroke();
+            ctx.shadowBlur = 10; ctx.shadowColor = '#00f2ff';
+        };
+        c.onmousedown = start; c.onmouseup = end; c.onmousemove = draw;
+        c.ontouchstart = start; c.ontouchend = end; c.ontouchmove = draw;
+    </script>
+</body>
+</html>
